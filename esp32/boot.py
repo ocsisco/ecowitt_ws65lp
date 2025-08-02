@@ -54,6 +54,12 @@ def conectar_wifi(ssid, password, max_espera=10):
     try:
         print("Sincronizando hora NTP...")
         ntptime.settime()
+        t1 = time.time()
+        ntptime.settime()
+        t2 = time.time()
+        diferencia = abs(t2 - t1)
+        if diferencia > 10: # Si la diferencia es mayor a 10 segundos, no se considera válida, detecta fechas corruptas
+            raise ValueError("No se pudo sincronizar la hora, se ha recibido una fecha incoherente:")
         ahora = hora_local_madrid()
         print("Hora sincronizada (Madrid): {:04d}/{:02d}/{:02d} {:02d}:{:02d}:{:02d}".format(*ahora[:6]))
     except Exception as e:
