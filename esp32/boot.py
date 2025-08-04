@@ -163,7 +163,6 @@ def registrar_datos_estacion(datos, ahora):
 
     fecha_ahora = "{:04d}/{:02d}/{:02d} {:02d}:{:02d}:{:02d}".format(*ahora[:6])
 
-
     # Valores leidos o 0/default
     direccion_viento = datos.get("wind_dir_deg", None)
     velocidad_viento = datos.get("wind_speed_m/s", None)
